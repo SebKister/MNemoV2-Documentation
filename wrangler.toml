@@ -1,0 +1,13 @@
+# Assets-only Worker for manuals.arianesline.com/mnemo/ — deployed by
+# .github/workflows/deploy-docs.yml. It has no route or workers.dev URL of its own:
+# the hub Worker arianesline-manuals (SebKister/arianesline-wp, workers/manuals) owns
+# the host, keeps the legacy redirects, and forwards /mnemo/* here.
+name = "manuals-mnemo"
+compatibility_date = "2026-11-29"
+workers_dev = false
+preview_urls = false
+
+[assets]
+directory = "dist"   # the build, staged under dist/mnemo/ by the workflow
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
